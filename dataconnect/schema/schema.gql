@@ -1,0 +1,45 @@
+type User @table {
+  email: String!
+  username: String!
+  avatarUrl: String
+  goalDescription: String
+}
+
+type Task @table {
+  title: String!
+  dueDate: Timestamp!
+  priority: Int!
+  description: String
+  isCompleted: Boolean
+  user: User!
+}
+
+type StudySession @table {
+  startTime: Timestamp!
+  durationMinutes: Int!
+  notes: String
+  completed: Boolean
+  user: User!
+  task: Task
+}
+
+type MoodLog @table {
+  moodScore: Int!
+  date: Date!
+  reflectionText: String
+  stressLevel: Int
+  user: User!
+}
+
+type WellbeingTip @table {
+  title: String!
+  content: String!
+  category: String
+}
+
+type Achievement @table {
+  name: String!
+  iconUrl: String!
+  description: String
+  user: User!
+}

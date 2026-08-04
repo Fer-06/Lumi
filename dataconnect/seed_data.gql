@@ -1,0 +1,32 @@
+mutation SeedDatabase @transaction @auth(level: USER) {
+  user_insertMany(data: [
+    { id: "00000000-0000-0000-0000-000000000001", email: "alice@example.com", username: "alice" },
+    { id: "00000000-0000-0000-0000-000000000002", email: "bob@example.com", username: "bob" },
+    { id: "00000000-0000-0000-0000-000000000003", email: "charlie@example.com", username: "charlie" }
+  ])
+  task_insertMany(data: [
+    { id: "10000000-0000-0000-0000-000000000001", title: "Setup Project", dueDate: "2024-12-01T10:00:00Z", priority: 1, userId: "00000000-0000-0000-0000-000000000001" },
+    { id: "10000000-0000-0000-0000-000000000002", title: "Draft Report", dueDate: "2024-12-05T12:00:00Z", priority: 2, userId: "00000000-0000-0000-0000-000000000002" },
+    { id: "10000000-0000-0000-0000-000000000003", title: "Review Code", dueDate: "2024-12-10T09:00:00Z", priority: 3, userId: "00000000-0000-0000-0000-000000000003" }
+  ])
+  studySession_insertMany(data: [
+    { startTime: "2024-11-20T08:00:00Z", durationMinutes: 60, userId: "00000000-0000-0000-0000-000000000001", taskId: "10000000-0000-0000-0000-000000000001" },
+    { startTime: "2024-11-21T09:00:00Z", durationMinutes: 45, userId: "00000000-0000-0000-0000-000000000002", taskId: "10000000-0000-0000-0000-000000000002" },
+    { startTime: "2024-11-22T10:00:00Z", durationMinutes: 30, userId: "00000000-0000-0000-0000-000000000003", taskId: "10000000-0000-0000-0000-000000000003" }
+  ])
+  moodLog_insertMany(data: [
+    { moodScore: 8, date: "2024-11-20", reflectionText: "Productive day!", userId: "00000000-0000-0000-0000-000000000001" },
+    { moodScore: 5, date: "2024-11-21", reflectionText: "Feeling tired.", userId: "00000000-0000-0000-0000-000000000002" },
+    { moodScore: 9, date: "2024-11-22", reflectionText: "Great start!", userId: "00000000-0000-0000-0000-000000000003" }
+  ])
+  wellbeingTip_insertMany(data: [
+    { title: "Hydration", content: "Drink 2L of water daily.", category: "Physical" },
+    { title: "Meditation", content: "Meditate for 10 minutes.", category: "Mental" },
+    { title: "Stretching", content: "Stretch every hour.", category: "Physical" }
+  ])
+  achievement_insertMany(data: [
+    { name: "Early Bird", iconUrl: "http://icon.link/1", userId: "00000000-0000-0000-0000-000000000001" },
+    { name: "Consistent", iconUrl: "http://icon.link/2", userId: "00000000-0000-0000-0000-000000000002" },
+    { name: "Scholar", iconUrl: "http://icon.link/3", userId: "00000000-0000-0000-0000-000000000003" }
+  ])
+}

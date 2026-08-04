@@ -1,0 +1,105 @@
+mutation CreateUser($username: String!, $email: String!, $avatarUrl: String, $goalDescription: String) @auth(level: USER) {
+  user_insert(data: {id_expr: "auth.uid", username: $username, email: $email, avatarUrl: $avatarUrl, goalDescription: $goalDescription})
+}
+
+mutation UpdateUser($username: String, $avatarUrl: String, $goalDescription: String) @auth(level: USER) {
+  user_update(key: {id_expr: "auth.uid"}, data: {username: $username, avatarUrl: $avatarUrl, goalDescription: $goalDescription})
+}
+
+mutation DeleteUser @auth(level: USER) {
+  user_delete(key: {id_expr: "auth.uid"})
+}
+
+query GetUser @auth(level: USER) {
+  user(key: {id_expr: "auth.uid"}) {
+    username
+    email
+    avatarUrl
+    goalDescription
+  }
+}
+
+mutation CreateTask($title: String!, $dueDate: Timestamp!, $priority: Int!, $description: String) @auth(level: USER) {
+  task_insert(data: {title: $title, dueDate: $dueDate, priority: $priority, description: $description, userId_expr: "auth.uid"})
+}
+
+mutation UpdateTask($id: UUID!, $title: String, $isCompleted: Boolean) @auth(level: USER) {
+  task_update(key: {id: $id}, data: {title: $title, isCompleted: $isCompleted})
+}
+
+mutation DeleteTask($id: UUID!) @auth(level: USER) {
+  task_delete(key: {id: $id})
+}
+
+query ListTasks @auth(level: USER) {
+  tasks(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    title
+    dueDate
+    isCompleted
+  }
+}
+
+mutation CreateStudySession($startTime: Timestamp!, $durationMinutes: Int!, $notes: String, $taskId: UUID) @auth(level: USER) {
+  studySession_insert(data: {startTime: $startTime, durationMinutes: $durationMinutes, notes: $notes, taskId: $taskId, userId_expr: "auth.uid"})
+}
+
+mutation UpdateStudySession($id: UUID!, $notes: String, $completed: Boolean) @auth(level: USER) {
+  studySession_update(key: {id: $id}, data: {notes: $notes, completed: $completed})
+}
+
+mutation DeleteStudySession($id: UUID!) @auth(level: USER) {
+  studySession_delete(key: {id: $id})
+}
+
+query ListStudySessions @auth(level: USER) {
+  studySessions(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    startTime
+    durationMinutes
+  }
+}
+
+mutation CreateMoodLog($moodScore: Int!, $date: Date!, $reflectionText: String, $stressLevel: Int) @auth(level: USER) {
+  moodLog_insert(data: {moodScore: $moodScore, date: $date, reflectionText: $reflectionText, stressLevel: $stressLevel, userId_expr: "auth.uid"})
+}
+
+mutation UpdateMoodLog($id: UUID!, $reflectionText: String) @auth(level: USER) {
+  moodLog_update(key: {id: $id}, data: {reflectionText: $reflectionText})
+}
+
+mutation DeleteMoodLog($id: UUID!) @auth(level: USER) {
+  moodLog_delete(key: {id: $id})
+}
+
+query ListMoodLogs @auth(level: USER) {
+  moodLogs(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    date
+    moodScore
+  }
+}
+
+mutation CreateAchievement($name: String!, $iconUrl: String!, $description: String) @auth(level: USER) {
+  achievement_insert(data: {name: $name, iconUrl: $iconUrl, description: $description, userId_expr: "auth.uid"})
+}
+
+mutation DeleteAchievement($id: UUID!) @auth(level: USER) {
+  achievement_delete(key: {id: $id})
+}
+
+query ListAchievements @auth(level: USER) {
+  achievements(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    name
+  }
+}
+
+query ListWellbeingTips @auth(level: PUBLIC, insecureReason: "Tips are intended for general public consumption.") {
+  wellbeingTips {
+    id
+    title
+    content
+    category
+  }
+}
